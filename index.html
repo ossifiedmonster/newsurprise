@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>For You ❤️ | Love Edition</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container" id="appContainer">
+  <!-- SECTION 1 - INTRO -->
+  <div class="section active" id="home">
+    <div class="gif-placeholder">
+      <i class="fas fa-envelope-open-text" style="font-size: 90px; color:#e84393;"></i>
+    </div>
+    <p style="font-size:1.2rem; margin: 15px 0; font-weight:500;">A little something made with all my heart ❤️</p>
+    <button onclick="nextSection(1)">Open the magic 💌 <i class="fas fa-arrow-right"></i></button>
+  </div>
+
+  <!-- SECTION 2 - 8 special things -->
+  <div class="section" id="section1">
+    <h1><i class="fas fa-heart"></i> 8 Special Things in You <i class="fas fa-heart"></i></h1>
+    <div class="points">
+      <p>✨ 1. YOUR DEEP EYES — jisme mujhe kho jane ko dil karta hai</p>
+      <p>✨ 2. AAPKI JULFE — jinme ulaj jane ko jee chahta hai</p>
+      <p>✨ 3. GULAB KI PANKHURIYO JESE THUMHARE HOTH</p>
+      <p>✨ 4. SURAJ KI PEHLI KIRAN SI TUMHARI SMILE</p>
+      <p>✨ 5. AAPKI BAATE — jise bas sunte rehne ko jee chahta hai</p>
+      <p>✨ 6. AAPKI MASUMIYAT — jo dil ko chu jati hai</p>
+      <p>✨ 7. HAR RANG KE LIBAS MEIN AAPKA SUNDAR LAGNA</p>
+      <p>✨ 8. MERI SHAYRI HO TUM 🌹</p>
+    </div>
+    <div class="nav-buttons">
+      <button onclick="nextSection(0)"><i class="fas fa-arrow-left"></i> Back</button>
+      <button onclick="nextSection(2)">Next ❤️ <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- SECTION 3 - VIDEO MEMORY -->
+  <div class="section" id="section2">
+    <h2><i class="fas fa-video"></i> Our Moments</h2>
+    <video id="memoryVideo" width="100%" controls poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23ffc0cb'/%3E%3Ctext x='50%25' y='50%25' font-size='14' fill='%23993366' text-anchor='middle' dy='.3em'%3E🎥 Memory clip%3C/text%3E%3C/svg%3E">
+      <source src="assets/video.mp4" type="video/mp4">
+      Your browser doesn't support video. But the memory is still sweet 💕
+    </video>
+    <div class="nav-buttons">
+      <button onclick="nextSection(1)"><i class="fas fa-arrow-left"></i> Back</button>
+      <button onclick="nextSection(3)">Take the Quiz 🧠 <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- SECTION 4 - QUIZ -->
+  <div class="section" id="section3">
+    <h2><i class="fas fa-puzzle-piece"></i> How well do you know us? <i class="fas fa-heart"></i></h2>
+    <div id="quiz"></div>
+    <div class="nav-buttons">
+      <button onclick="nextSection(2)"><i class="fas fa-arrow-left"></i> Back</button>
+      <button id="resetQuizBtn" class="restart-btn"><i class="fas fa-sync-alt"></i> Restart Quiz</button>
+    </div>
+  </div>
+</div>
+
+<!-- SURPRISE GIFT BOX (hidden until high score) -->
+<div id="surprise" class="hidden">
+  <img src="assets/gift.gif" alt="gift box" class="gift" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23ffb7c5%22/%3E%3Ctext x=%2250%25%22 y=%2255%25%22 font-size=%2240%22 text-anchor=%22middle%22%3E🎁%3C/text%3E%3C/svg%3E';">
+  <p style="margin-top:8px;">✨ click the gift ✨</p>
+</div>
+
+<!-- POPUP MESSAGE -->
+<div id="popup" class="hidden">
+  <img src="assets/surprise.jpg" class="popup-img" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 fill=%22%23ffd9e6%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22%23b3426e%22%3E💖 Surprise! 💖%3C/text%3E%3C/svg%3E';">
+  <p class="message">Yeh surprise sirf tumhare liye hai ❤️ <br> I love you endlessly!</p>
+  <button class="close-popup" onclick="closePopup()"><i class="fas fa-heart"></i> Close</button>
+</div>
+
+<!-- MUSIC CONTROL (floating) -->
+<div class="music-control" id="musicToggle">
+  <i class="fas fa-music" id="musicIcon"></i>
+  <span id="musicStatus">Play Music</span>
+</div>
+
+<footer style="text-align:center; margin-top: 15px; font-size:12px; color:#c41662;">Made with infinite love 🌹</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
